@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV ANURAG GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Smart Sequential Pacing & Debounced 429 Circuit Breaker
 - Rotating HTTP/HTTPS Proxy Support + Auto Dead-Proxy Cooldown
 - Legacy + v2 Token Grant Fallback, Reliable GetLoginData & Clan Join Retries
@@ -49,7 +49,7 @@ except Exception:
 # ==================== CONFIG ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.environ.get("ABIR_DATA_DIR")
+    os.environ.get("ANURAG_DATA_DIR")
     or os.environ.get("DATA_DIR")
     or os.path.join(CURRENT_DIR, "data")
 )
@@ -108,8 +108,8 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Abir"
-    PASSWORD_PREFIX = "ABIR"
+    BRAND = "Developer ANURAG"
+    PASSWORD_PREFIX = "ANURAG"
     NICK_PREFIX = "ᴀʙɪʀ"
 
 
@@ -397,7 +397,7 @@ def get_shared_generator_pool() -> ThreadPoolExecutor:
         if _SHARED_GEN_POOL is None:
             _SHARED_GEN_POOL = ThreadPoolExecutor(
                 max_workers=GEN_MAX_WORKERS,
-                thread_name_prefix="abir_gen",
+                thread_name_prefix="ANURAG_gen",
             )
         return _SHARED_GEN_POOL
 
@@ -576,7 +576,7 @@ def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "ABIR_OFFICIAL_"
+PASSWORD_BASE = "ANURAG_OFFICIAL_"
 
 
 def generate_password() -> str:
@@ -1802,5 +1802,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer ANURAG accounts successfully.")
         return results
